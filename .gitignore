@@ -1,0 +1,2 @@
+#Ignore all libraries files in versioning
+node_modules
