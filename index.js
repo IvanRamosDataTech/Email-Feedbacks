@@ -1,30 +1,12 @@
 const express = require('express');
-const passport = require('passport');
-const GoogleStrategy = require('passport-google-oauth20').Strategy;
-const keys = require('./config/keys');
+// Import all services to ensure they are initialized
+require('./services/auth-service');
+const authRoutes = require('./routes/auth-routes');
+
 const app = express();
 
-passport.use(
-    new GoogleStrategy({
-        clientID: keys.googleClientID,
-        clientSecret: keys.googleClientSecret,
-        callbackURL: '/auth/google/callback'
-        },
-        (accessToken, refreshToken, profile, done) => {
-            console.log(accessToken)
-            
-        }
-    )
-);
-
-app.get(
-    '/auth/google',
-     passport.authenticate('google', {
-        scope: ['profile', 'email']
-    })
-);
-
-app.get('/auth/google/callback', passport.authenticate('google'));
+// Bind all handlers
+authRoutes(app);
 
 // Dynamically set the port for deployment environments like Heroku
 const PORT = process.env.PORT || 5000;
