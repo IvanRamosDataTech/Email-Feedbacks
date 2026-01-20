@@ -1,2 +1,5 @@
 #Ignore all libraries files in versioning
 node_modules
+OAuth configuration.json
+OAuth configuration prod.json
+dev.js
