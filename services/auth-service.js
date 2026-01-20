@@ -21,7 +21,12 @@ passport.use(
     new GoogleStrategy({
         clientID: keys.googleClientID,
         clientSecret: keys.googleClientSecret,
-        callbackURL: '/auth/google/callback'
+        callbackURL: '/auth/google/callback',
+        // The request may travel trought a proxy like Heroku or Render or any other cloud platform
+        // And this tells passport to trust that proxy
+        // got error from Google OAutt callback with Error 400: redirect_uri_mismatch due to 
+        // reconstrucuting the URL incorrectly with http instead of https 
+        proxy: true
         },
         (accessToken, refreshToken, profile, done) => {
             User.findOne({ googleId: profile.id }).then((existingUser) => {
